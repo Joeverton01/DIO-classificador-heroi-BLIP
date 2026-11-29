@@ -21,21 +21,53 @@ botaoVerificarRank.addEventListener("click", function () {
         return;
     }
 
-    if (isNaN(xp) || xp < 0) {
+    if (inputXp.value === "" || isNaN(xp) || xp < 0) {
         alert("Quantidade de XP INVÁLIDA");
         return;
     }
 
     const rank = calculaRank(xp);
 
-    mostraRank.innerHTML = `
-        Teu Herói: <strong>${nomeHeroi}</strong><br>
-        Está no rank: <strong>${rank}</strong>
-    `;
+    // textContent evita que o nome digitado seja interpretado como HTML
+    const destaqueNome = document.createElement("strong");
+    destaqueNome.textContent = nomeHeroi;
+
+    const destaqueRank = document.createElement("strong");
+    destaqueRank.textContent = rank;
+
+    mostraRank.replaceChildren(
+        "Teu Herói: ", destaqueNome,
+        document.createElement("br"),
+        "Está no rank: ", destaqueRank
+    );
 
         // LIMPAR CONTEUDO INPUTS
     inputNome.value = "";
     inputXp.value = "";
+});
+
+
+
+        // MODO CLARO / ESCURO
+
+const botaoTema = document.getElementById("btn-tema");
+
+function aplicaTema(tema) {
+    document.documentElement.dataset.theme = tema;
+    botaoTema.setAttribute("aria-label", tema === "dark" ? "Ativar modo claro" : "Ativar modo escuro");
+}
+
+aplicaTema(document.documentElement.dataset.theme);
+
+botaoTema.addEventListener("click", function () {
+    const novoTema = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    aplicaTema(novoTema);
+
+    try {
+        localStorage.setItem("tema", novoTema);
+    } catch (e) {
+        // armazenamento bloqueado: o tema vale só nesta visita
+    }
 });
 
 
